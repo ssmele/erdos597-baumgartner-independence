@@ -1,9 +1,13 @@
-import E597.Basic
+module
+
+public import E597.Basic
 
 /-!
 # The combinatorial core: under `MA_{ℵ₁}` a `K_{ω,ω}`-free graph on `ω₁·ω` has an
 independent set that is uncountable in every block.
 -/
+
+@[expose] public section
 
 open Set Cardinal Ordinal
 open scoped Cardinal Ordinal

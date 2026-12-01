@@ -1,4 +1,6 @@
-import E597.CH
+module
+
+public import E597.CH
 
 /-!
 # CH ⊢ Baumgartner's relation `ω₁² ↛ (ω₁·ω, K_{ω,ω})²`
@@ -6,6 +8,8 @@ import E597.CH
 `rows_seq` adapts the row-extraction argument of Cameron Lyons' proof of
 `Erdos597.erdos_597` in lefttosolve2/open-math-agents (Apache-2.0).
 -/
+
+@[expose] public section
 
 open Set Cardinal Ordinal
 open scoped Cardinal Ordinal
@@ -70,7 +74,7 @@ theorem mk_patterns (hCH : Cardinal.continuum.{0} = ℵ_ 1) : #(ℕ → ℕ → 
     aleph0_mul_aleph0]
 
 theorem ch_baumgartner (hCH : Cardinal.continuum.{0} = ℵ_ 1) :
-    ¬ Erdos597.OrdinalGraphRamsey ((ω_ 1) ^ (2 : ℕ)) ((ω_ 1) * ω) (completeBipartiteGraph ℕ ℕ) := by
+    ¬ OrdinalGraphRamsey ((ω_ 1) ^ (2 : ℕ)) ((ω_ 1) * ω) (completeBipartiteGraph ℕ ℕ) := by
   classical
   obtain ⟨en⟩ : Nonempty (W ≃ Grid) := Cardinal.eq.mp (by rw [mk_W, mk_Grid])
   obtain ⟨ι⟩ := mk_patterns hCH
@@ -144,10 +148,5 @@ theorem ch_baumgartner (hCH : Cardinal.continuum.{0} = ℵ_ 1) :
       (infinite_range_of_injective hinjB) ?_
     rintro _ ⟨m, rfl⟩ _ ⟨m', rfl⟩
     exact hmap (Sum.inl m) (Sum.inr m') (by simp [completeBipartiteGraph])
-
-/-- **CH proves the Baumgartner variant of Erdős 597.** -/
-theorem baumgartner_variant_of_CH (hCH : Cardinal.continuum.{0} = ℵ_ 1) :
-    type_of% @Erdos597.erdos_597.variants.baumgartner :=
-  ch_baumgartner hCH
 
 end E597.CHside

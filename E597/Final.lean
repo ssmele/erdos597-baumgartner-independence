@@ -1,19 +1,30 @@
-import E597.Main
-import E597.BH
+module
+
+public import E597.Main
+public import E597.BH
+public import E597.CHMain
 
 /-!
-# Final form: `MA_{ℵ₁}` refutes the Baumgartner variant of Erdős 597
+# Final theorems
 
-The only hypothesis is `MAProp`, a consequence of Martin's axiom for `ℵ₁` dense sets (any
-generic filter is a pairwise compatible family). Since `ZFC + MA_{ℵ₁}` is consistent
-(Solovay–Tennenbaum) and ccc forcing preserves inaccessible cardinals, this shows
-`Erdos597.erdos_597.variants.baumgartner` cannot be proved in ZFC or in Lean.
+* `E597.positive_of_MA'`: under `MAProp` (a consequence of `MA_{ℵ₁}`),
+  `ω₁² → (ω₁·ω, K_{ℵ₀,ℵ₀})²`.
+* `E597.baumgartner_of_CH'`: under CH, `ω₁² ↛ (ω₁·ω, K_{ℵ₀,ℵ₀})²`.
 -/
+
+@[expose] public section
+
+open Cardinal Ordinal
+open scoped Cardinal Ordinal
 
 namespace E597
 
-theorem baumgartner_variant_false_under_MA (hMA : MAProp) :
-    ¬ (type_of% @Erdos597.erdos_597.variants.baumgartner) :=
-  baumgartner_variant_fails hMA (bhCross_of_ma hMA)
+theorem positive_of_MA' (hMA : MAProp) :
+    OrdinalGraphRamsey ((ω_ 1) ^ (2 : ℕ)) ((ω_ 1) * ω) (completeBipartiteGraph ℕ ℕ) :=
+  main hMA (bhCross_of_ma hMA)
+
+theorem baumgartner_of_CH' (hCH : Cardinal.continuum.{0} = ℵ_ 1) :
+    ¬ OrdinalGraphRamsey ((ω_ 1) ^ (2 : ℕ)) ((ω_ 1) * ω) (completeBipartiteGraph ℕ ℕ) :=
+  CHside.ch_baumgartner hCH
 
 end E597

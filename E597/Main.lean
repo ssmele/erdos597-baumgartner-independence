@@ -1,12 +1,15 @@
-import E597.Core
+module
+
+public import E597.Core
 
 /-!
 # Main theorem: under `MA_{ℵ₁}` (and the Baumgartner–Hajnal theorem) every colouring of
 `ω₁²` has a red set of type `ω₁·ω` or a blue `K_{ω,ω}`.
 
-Consequently the negative relation `ω₁² ↛ (ω₁·ω, K_{ω,ω})²`, stated in formal-conjectures as
-`Erdos597.erdos_597.variants.baumgartner`, is refuted by `MA_{ℵ₁}` and is not a ZFC theorem.
+Consequently the negative relation `ω₁² ↛ (ω₁·ω, K_{ω,ω})²` is refuted by `MA_{ℵ₁}`.
 -/
+
+@[expose] public section
 
 open Set Cardinal Ordinal
 open scoped Cardinal Ordinal
@@ -36,7 +39,7 @@ theorem iota_strictMono : StrictMono iota :=
   strictMono_nat_of_lt_succ fun n => Classical.choose_spec (exists_gt (iota n))
 
 theorem main (hMA : MAProp) (hBH : BHCross) :
-    Erdos597.OrdinalGraphRamsey ((ω_ 1) ^ (2 : ℕ)) ((ω_ 1) * ω) (completeBipartiteGraph ℕ ℕ) := by
+    OrdinalGraphRamsey ((ω_ 1) ^ (2 : ℕ)) ((ω_ 1) * ω) (completeBipartiteGraph ℕ ℕ) := by
   classical
   intro red blue hc
   have ht : typeLT Grid = typeLT ((ω_ 1 ^ (2 : ℕ) : Ordinal.{0}).ToType) := by
@@ -102,10 +105,5 @@ theorem main (hMA : MAProp) (hBH : BHCross) :
     · rintro (m | m) (m' | m') h <;> simp [completeBipartiteGraph] at h
       · exact hAB _ (fA m).2 _ (fB m').2
       · exact (hAB _ (fA m').2 _ (fB m).2).symm
-
-/-- The Baumgartner variant of Erdős 597 fails under `MA_{ℵ₁}` (given Baumgartner–Hajnal). -/
-theorem baumgartner_variant_fails (hMA : MAProp) (hBH : BHCross) :
-    ¬ (type_of% @Erdos597.erdos_597.variants.baumgartner) :=
-  fun h => h (main hMA hBH)
 
 end E597

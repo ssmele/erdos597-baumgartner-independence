@@ -1,4 +1,6 @@
-import E597.Basic
+module
+
+public import E597.Basic
 
 /-!
 # `MAProp` implies `BHCross`
@@ -12,6 +14,8 @@ many share a colour `i`, with sets `Y b = {n | c (a n) b = i} ∈ U`. A Mathias-
 and `MAProp` give an infinite `A ⊆ ℕ` with `A \ Y b` finite for all these `b`; pigeonhole on
 the finite exception sets finishes.
 -/
+
+@[expose] public section
 
 open Set Cardinal Ordinal Filter
 open scoped Cardinal Ordinal

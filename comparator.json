@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["E597.baumgartner_of_CH", "E597.positive_of_MA"],
+  "definition_names": ["E597.OrdinalGraphRamsey", "E597.CCC", "E597.MAProp"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

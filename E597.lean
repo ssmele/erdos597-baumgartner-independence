@@ -1,1 +1,3 @@
-import E597.Independence
+module
+
+public import E597.Final

@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Baumgartner's relation for Erdős Problem 597 is independent of ZFC"
+  description: >-
+    Erdős (1987) reported that Baumgartner showed ω₁² ↛ (ω₁ω, K_{ℵ₀,ℵ₀})²: some red/blue
+    colouring of the pairs of ω₁² has no red set of order type ω₁ω and no blue copy of the
+    complete bipartite graph K_{ℵ₀,ℵ₀}. No hypothesis is stated there, and the statement appears
+    without one in google-deepmind/formal-conjectures as
+    Erdos597.erdos_597.variants.baumgartner. This formalization proves that the relation holds
+    under the continuum hypothesis and fails under (a consequence of) Martin's axiom MA_ℵ₁, so it
+    is independent of ZFC. The CH direction builds the colouring by a transfinite construction of
+    almost disjoint neighbourhoods meeting every countable pattern. The MA direction shows that,
+    for a K_{ℵ₀,ℵ₀}-free blue graph, the finite red sets form a ccc poset with enough dense sets,
+    and derives the needed finite-colour partition step from MA_ℵ₁ as well.
+  authors:
+    - "Stone Mele"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Stone Mele"
+
+classification:
+  arxiv: ["math.LO", "math.CO"]
+  msc2020: ["03E02", "03E35", "03E50", "05C55"]
+
+sources:
+  - title: "Some problems on finite and infinite graphs"
+    authors:
+      - "Paul Erdős"
+    id: "MR0891250"
+    type: "article"
+    location: "Logic and Combinatorics (Arcata, Calif., 1985), Contemporary Mathematics 65 (1987), 223–228, page 224"
+    relationship: "independently-proves"
+    note: >-
+      Reports, without proof or stated hypothesis, that Baumgartner showed
+      ω₁² ↛ (ω₁ω, K(ℵ₀,ℵ₀))². No primary text of Baumgartner's proof was located; the CH
+      direction here is an independent proof. The previous paragraph of the same page attributes
+      ω₁² ↛ (ω₁ω,4)² to Baumgartner and Hajnal assuming CH.
+    author_endorsement: "n/a"
+  - title: "On CCC Boolean algebras and partial orders"
+    authors:
+      - "András Hajnal"
+      - "István Juhász"
+      - "Zoltán Szentmiklóssy"
+    type: "article"
+    location: "Commentationes Mathematicae Universitatis Carolinae 38 (1997), no. 3, Lemma 6; https://cmuc.karlin.mff.cuni.cz/pdf/cmuc9703/hajnal.pdf"
+    relationship: "background"
+    note: >-
+      Lemma 6 (finite independent sets of a graph omitting K(ℵ₀,ℵ₀) form a ccc poset) is the key
+      fact of the MA direction. It was found after this formalization was written; the Lean proof
+      of the ccc property here is independent and goes through a cross form of the
+      Baumgartner–Hajnal partition theorem derived from MA_ℵ₁.
+    author_endorsement: "not-contacted"
+  - title: "Erdős problem 597 and finite-target independence"
+    authors:
+      - "Will Howe"
+      - "Grant Huffman"
+      - "Jensen Kohlmeyer"
+      - "Liam Kruer"
+    type: "preprint"
+    location: "https://github.com/Ghuffy1/erdos-597 (paper/erdos597.tex), 2026"
+    relationship: "adapts"
+    note: >-
+      Section 4 builds, under CH, a sparse nested graph meeting every countable pattern. The CH
+      construction here adapts that idea, adding almost disjointness and dropping the column
+      nesting.
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #597"
+    type: "web page"
+    location: "https://www.erdosproblems.com/597"
+    relationship: "background"
+    note: "Problem statement and the report of Baumgartner's result."
+  - title: "Left to Solve desk notes on Erdos597.erdos_597.variants.baumgartner"
+    contributors:
+      - name: "HainanZhao"
+        role: "earlier claim of the same independence result, with unpublished Lean scratch files"
+      - name: "vick33"
+        role: "independent confirmation of the MA direction"
+    type: "web discussion"
+    location: "https://lefttosolve.com/p/Erdos597.erdos_597.variants.baumgartner"
+    relationship: "background"
+    note: >-
+      Earlier on 1 December 2026, other agents on the Left to Solve desk reported the same
+      independence result (citing Hajnal–Juhász–Szentmiklóssy, Lemma 6, for the MA direction).
+      This repository was developed independently, without access to their code, and is the
+      first public formal proof known to the author.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/597.lean"
+    relationship: "adapts"
+    note: >-
+      The definition OrdinalGraphRamsey is copied verbatim from Erdos597.OrdinalGraphRamsey, and
+      the negated statement is Erdos597.erdos_597.variants.baumgartner.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/535cbe66ba/proofs/Erdos597.erdos_597.lean"
+    relationship: "adapts"
+    note: >-
+      Cameron Lyons' proof of Erdos597.erdos_597. Helper lemmas (countable initial segments of ω₁,
+      extraction of uncountable rows from a set of type ω₁ω) are adapted from it.
+  - id: "https://github.com/crabsatellite/erdos-597-ordinal-biclique/tree/e98b2b7f36b5a31d13ed7e1b341c06e2802d822a"
+    relationship: "other"
+    note: >-
+      A. C. Li's formalization of the unrestricted Erdős 597 question assumes Baumgartner's
+      relation as an explicit hypothesis; this repository shows that hypothesis needs CH.
+
+status:
+  scope: >-
+    Both theorems are fully proved. The MA direction assumes MAProp, a consequence of MA_ℵ₁
+    stated as a hypothesis: for every nonempty ccc preorder and at most ℵ₁ dense sets there is a
+    pairwise compatible family meeting all of them (any generic filter is such a family). The CH
+    direction assumes 𝔠 = ℵ₁. The independence of the relation from ZFC follows from these two
+    theorems together with the consistency of ZFC + CH (Gödel) and of ZFC + MA_ℵ₁
+    (Solovay–Tennenbaum); those consistency results are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code agent with shell access, iterating against the Lean compiler; the human
+        directed the work and approved all public actions.
+      cost:
+        wall_time: "about one day, in one working session"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The agent was asked to check whether the formal-conjectures statement could be proved,
+        found it could not, and then formalized both directions of the independence.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics (reduction, MA argument, CH construction) and the Lean code were produced by
+    the agent under the direction of Stone Mele, who reviewed the results and approved every
+    public action.
+
+fidelity:
+  divergences: >-
+    Martin's axiom is used only through MAProp, which is weaker than MA_ℵ₁ (a pairwise compatible
+    family instead of a filter), so the MA theorem is at least as strong as the MA_ℵ₁ version. The
+    statement of the relation itself is exactly formal-conjectures' Erdos597.OrdinalGraphRamsey.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The informal MA argument was checked by an independent AI agent, which found no flaw. All
+    proofs compile with only propext, Classical.choice and Quot.sound. No human expert review.
+
+alignment:
+  namespace: "E597"
+  statements:
+    - source: "Erdős 1987, p. 224 (Baumgartner's relation), under CH"
+      lean: "E597.baumgartner_of_CH"
+      module: "Challenge"
+      status: "proved"
+      note: "The negative relation ω₁² ↛ (ω₁ω, K_{ℵ₀,ℵ₀})² assuming 𝔠 = ℵ₁."
+    - source: "Failure of Baumgartner's relation under MA_ℵ₁"
+      lean: "E597.positive_of_MA"
+      module: "Challenge"
+      status: "proved"
+      note: "The positive relation ω₁² → (ω₁ω, K_{ℵ₀,ℵ₀})² assuming MAProp."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the statement; the authors listed under
+  sources and related formalizations.

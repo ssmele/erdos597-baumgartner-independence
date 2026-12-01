@@ -1,4 +1,6 @@
-import E597.Basic
+module
+
+public import E597.Basic
 
 /-!
 # CH proves Baumgartner's relation `ω₁² ↛ (ω₁·ω, K_{ω,ω})²`
@@ -13,6 +15,8 @@ type `ω₁`, and enumerate the vertices as `en : W ≃ Grid`. By recursion on `
 Blue edges: `y ∈ Γ x` or `x ∈ Γ y`. Almost disjointness plus "edges go to higher rows" excludes
 a blue `K_{ω,ω}`; meeting patterns excludes a red set of type `ω₁·ω`.
 -/
+
+@[expose] public section
 
 open Set Cardinal Ordinal
 open scoped Cardinal Ordinal

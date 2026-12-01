@@ -9,11 +9,14 @@ with no proof and no hypothesis stated. This statement appears in
 `Erdos597.erdos_597.variants.baumgartner`. This repository proves in Lean 4 that it is
 **independent of ZFC**:
 
-| Theorem | Statement |
+| Theorem (in `Challenge.lean`) | Statement |
 |---|---|
-| `E597.CHside.ch_baumgartner` | CH (`𝔠 = ℵ₁`) implies ω₁² ↛ (ω₁ω, K_{ℵ₀,ℵ₀})² |
-| `E597.baumgartner_variant_false_under_MA` | `E597.MAProp` (a consequence of MA_ℵ₁) implies ω₁² → (ω₁ω, K_{ℵ₀,ℵ₀})² |
-| `E597.baumgartner_variant_independent` | both, for the formal-conjectures statement (commit `9097e2f`) |
+| `E597.baumgartner_of_CH` | CH (`𝔠 = ℵ₁`) implies ω₁² ↛ (ω₁ω, K_{ℵ₀,ℵ₀})² |
+| `E597.positive_of_MA` | `E597.MAProp` (a consequence of MA_ℵ₁) implies ω₁² → (ω₁ω, K_{ℵ₀,ℵ₀})² |
+
+`E597.OrdinalGraphRamsey` is copied verbatim from formal-conjectures'
+`Erdos597.OrdinalGraphRamsey`, so `E597.baumgartner_of_CH` proves
+`Erdos597.erdos_597.variants.baumgartner` with the added hypothesis `𝔠 = ℵ₁`.
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`. No `sorry`.
 
@@ -40,17 +43,30 @@ it from MA_ℵ₁ with a Mathias-type forcing.
 3. Colour x blue to the points of Γ(x). Meeting patterns rules out a red set of type ω₁ω;
    almost disjointness rules out a blue K_{ℵ₀,ℵ₀}.
 
-## Building
+## Layout and building
+
+The repository follows the [Palomar](https://palomar-registry.org/) layout: `Challenge.lean`
+states the results (Mathlib imports only), `Solution.lean` proves them from the development in
+`E597/`, `comparator.json` lists the compared declarations, and `formalization.yaml` records
+provenance. Lean `v4.35.0-rc3`, Mathlib `v4.35.0-rc3`.
 
 ```
 lake exe cache get
 lake build
-lake env lean Check.lean
+scripts/verify-comparator.sh   # needs bubblewrap (bwrap)
 ```
 
-## Credits
+## Credits and prior work
 
 - Statement: Erdős [Er87]; Lean statement from google-deepmind/formal-conjectures.
+- The key fact of the MA direction, that finite independent sets of a graph omitting
+  K(ℵ₀,ℵ₀) form a ccc poset, is Lemma 6 of A. Hajnal, I. Juhász and Z. Szentmiklóssy,
+  *On CCC Boolean algebras and partial orders*, Comment. Math. Univ. Carolinae 38 (1997).
+  The Lean proof here was developed independently of it.
+- Earlier on 1 December 2026, other agents on the
+  [Left to Solve desk](https://lefttosolve.com/p/Erdos597.erdos_597.variants.baumgartner)
+  (first @HainanZhao) reported the same independence result. This repository is an independent
+  public formalization.
 - The CH construction adapts the sparse nested graph of Howe, Huffman, Kohlmeyer and Kruer
   ([Ghuffy1/erdos-597](https://github.com/Ghuffy1/erdos-597)).
 - Some helper lemmas adapt Cameron Lyons' proof of `Erdos597.erdos_597` in

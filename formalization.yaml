@@ -101,7 +101,8 @@ related_formalizations:
     relationship: "other"
     note: >-
       A. C. Li's formalization of the unrestricted Erdős 597 question assumes Baumgartner's
-      relation as an explicit hypothesis; this repository shows that hypothesis needs CH.
+      relation as an explicit hypothesis; this repository shows that hypothesis cannot be
+      proved in ZFC alone, and that CH is one sufficient additional assumption.
 
 status:
   scope: >-
